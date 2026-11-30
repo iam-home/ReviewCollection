@@ -403,7 +403,9 @@ const SearchModal = ({
                     onClose();
                   }}
                 >
+                  {/* <span>{images}</span> */}
                   <strong style={{ fontSize: '14px', color: 'var(--text-dark)' }}>{title}</strong>
+                  <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>{creator}</span>
                   <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{releaseDate}</span>
                 </div>
               );

@@ -140,6 +140,7 @@ const NotUser = () => {
   }
 
   return (
+
     <div className='main-container'>
       {/* <svg xmlns="http://w3.org" viewBox="0 0 400 300" width="100%" height="100%"> */}
       {/*   <rect width="400" height="300" rx="16" fill="#F3F4F6" /> */}
@@ -165,7 +166,6 @@ const NotUser = () => {
       <div className='media-grid'>
         {posts.map((item: DataProps, index: number) => {
           const isMenuOpen = openDropdownId === item.id;
-
           return (
             <div key={index} className="media-card" onClick={() => { navigate(`/detail/${item.id}`) }} style={{ cursor: 'pointer' }}>
 
@@ -180,7 +180,25 @@ const NotUser = () => {
 
               {/* 하단 */}
               <div className="info-wrapper">
+
+                <div className='detail-content-wrapper'>
+                  <div className='detail-header-info'>
+                    <span className={`detail-subject-badge ${item.subject === 'book' ? 'is-green' : ''}`}>
+                      {item.subject === 'movie' ? 'MOVIE' : 'BOOK'}
+                    </span>
+                  </div>
+                </div>
+
                 <span className='menu-btn' onClick={(e) => { e.stopPropagation(); }}>
+
+                  {/* <div className='detail-content-wrapper'> */}
+                  {/*   <div className='detail-header-info'> */}
+                  {/*     <span className={`detail-subject-badge ${item.subject === 'book' ? 'is-green' : ''}`}> */}
+                  {/*       {item.subject === 'movie' ? 'MOVIE' : 'BOOK'} */}
+                  {/*     </span> */}
+                  {/*   </div> */}
+                  {/* </div> */}
+
                   <div className="dropdown-container">
                     <p id='filter-text' className="dropdown-btn" onClick={() => { setOpenDropdownId(isMenuOpen ? null : item.id) }}>⋮</p>
                     {isMenuOpen && (
@@ -217,6 +235,8 @@ const NotUser = () => {
                 <h3 className="media-title">{item.title}</h3>
                 <p className="media-creator">{item.creator}</p>
                 {item.releaseDate && <span className="media-date">{item.releaseDate}</span>}
+                <span>⭐ {item.rating} / 5.0</span>
+
               </div>
 
             </div>

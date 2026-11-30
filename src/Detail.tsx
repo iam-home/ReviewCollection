@@ -44,7 +44,7 @@ function Detail() {
 
         <div className="detail-content-wrapper">
           <div className="detail-header-info">
-            <span className="detail-subject-badge">
+            <span className={`detail-subject-badge ${currentPost.subject === 'book' ? 'is-green' : ''}`}>
               {currentPost.subject === 'movie' ? 'MOVIE' : 'BOOK'}
             </span>
             <h1 className="detail-title">{currentPost.title}</h1>
