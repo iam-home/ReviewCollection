@@ -5,7 +5,8 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
-  throw new Error('수파베이스 환경변수(URL 또는 ANON_KEY)가 세팅되지 않았습니다.');
+  alert("Set up .env")
+  // throw new Error('수파베이스 환경변수(URL 또는 ANON_KEY)가 세팅되지 않았습니다.');
 }
 
 export const client = createClient(supabaseUrl, supabaseKey);
@@ -17,10 +18,10 @@ export const checkLogin = async () => {
     if (error) throw error;
 
     if (session) { // 로그인함
-        return session;
+      return session;
     } else { // 로그인안함
-        return false;
-        }
+      return false;
+    }
   } catch (err: any) {
     console.error("error:", err.message);
     return false;
@@ -46,9 +47,9 @@ export const signInWithGoogle = async () => {
       }
     }
   });
-  
+
   if (error) console.error('error:', error.message);
-  {/* 에러 메시지 이거 나중에 싹 지우셈. 유저들한테 이걸 왜 보여줌 */}
+  {/* 에러 메시지 이거 나중에 싹 지우셈. 유저들한테 이걸 왜 보여줌 */ }
 }
 
 
@@ -78,13 +79,13 @@ export const signUpWithEmail = async (fullEmail: string, password: string) => {
     }
 
     return true;
-  
+
   } catch (e) {
     console.log("실패했지렁");
     return false;
   }
 }
- // 얘들 diplay name이 없는데. nickname을 어떻게 써먹냐
+// 얘들 diplay name이 없는데. nickname을 어떻게 써먹냐
 export const signInWithEmail = async (fullEmail: string, password: string) => {
   try {
     const { error } = await client.auth.signInWithPassword({
@@ -125,7 +126,7 @@ export const signInWithEmail = async (fullEmail: string, password: string) => {
 //   const { data: { user }, error } = await client.auth.getUser();
 
 //   if (user) {
-    
+
 //     // const email = user.email; // || user.user_metadata.email
 //     const nickname = user.user_metadata.full_name;
 //     // const profileImage = user.user_metadata.avatar_url; // 카카오 프로필 이미지 URL
