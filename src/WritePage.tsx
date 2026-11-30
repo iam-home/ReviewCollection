@@ -107,7 +107,7 @@ function WritePage() {
       <button onClick={() => navigate('/', { replace: true })}>✕ 닫기</button>
 
       <div className="write-header">
-        <p className="write-eyebrow">REVIEW COLLECTION</p>
+        <p className="write-eyebrow">RE:LOG</p>
         <h1>{isEditMode ? '기록 수정하기' : '새로운 기록 남기기'}</h1>
         <p>소중한 순간들을 기록하세요.</p>
       </div>
@@ -342,7 +342,9 @@ const SearchModal = ({
       );
 
       setSearchResults(moviesWithCredits);
-    } else if (selectedSubject === "book") {
+    }
+
+    else if (selectedSubject === "book") {
       const response = await fetch(`https://dapi.kakao.com/v3/search/book?query=${encodeURIComponent(value)}`, {
         method: 'GET',
         headers: { 'Authorization': `KakaoAK ${KAKAO_KEY}` }
@@ -374,7 +376,9 @@ const SearchModal = ({
             searchResults.map((item, index) => {
               const id = selectedSubject === 'movie' ? String(item.id) : item.isbn;
               const title = item.title;
-              const images = selectedSubject === 'movie' ? (item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : '') : item.thumbnail;
+              const images = selectedSubject === 'movie'
+                ? (item.poster_path ? `https://image.tmdb.org/t/p/w500${item.poster_path}` : '')
+                : (item.thumbnail ? new URL(item.thumbnail).searchParams.get("fname")?.replace(/^http:\/\//i, "https://") || item.thumbnail : '');
               const creator = selectedSubject === 'movie'
                 ? (item?.crew?.find((member: { job: string; name: string; }) => member.job === 'Director')?.name || '감독 미상')
                 : (item.authors && item.authors.length > 0 ? item.authors.join(', ') : '저자 미상');

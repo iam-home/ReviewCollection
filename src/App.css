@@ -464,6 +464,11 @@ a,
   transform: translateY(-1px);
 }
 
+.submit-btn:active { /* durl rhcufk */
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(0.9);
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -472,7 +477,7 @@ a,
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: 0;
   padding: 16px;
 }
 

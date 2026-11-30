@@ -40,7 +40,7 @@ function MainPage() {
     <div className='no-cursor'> {/* 지금은 글 쓰는 것들이 MainPage 함수 밖에 있거나 아예 다른 파일이라 문제는 없는데 혹시 이 함수 안에서 글을 써야되는 일이 생기면 이거 빼야됨. 아닌가 안 빼도 글 쓸 수 있나 정확하지 않음 */}
       {/* <button onClick={Logout}>일단 로그아웃</button> */}
       <header className="navbar-header">
-        <div className="logo" onClick={() => { navigate('/', { replace: true }); }}>ReviewCollection</div>
+        <div className="logo" onClick={() => { navigate('/', { replace: true }); }}>Re:Log</div>
         {/* 프로토타입 이름 */}
         <nav>
           <ul className="nav-links">
