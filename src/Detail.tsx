@@ -69,7 +69,6 @@ function Detail() {
         <div className="detail-content-wrapper">
 
           <span className="menu-btn on-detail" onClick={(e) => { e.stopPropagation(); }}>
-
             <div className="dropdown-container">
               <p id='filter-text' className="dropdown-btn" onClick={() => { setOpenDropdownId(isMenuOpen ? null : currentPost.id) }}>⋮</p>
               {isMenuOpen && (
@@ -77,28 +76,18 @@ function Detail() {
                   <li><a onClick={() => {
                     navigate(`/write/${currentPost.id}`)
                     setOpenDropdownId(null);
-
-
                   }}>수정</a></li>
-
-
 
                   <li><a onClick={() => {
                     if (!confirm(`${currentPost.title} 기록을 정말 삭제하시겠습니까?`)) return;
-
                     const rawData = localStorage.getItem('NotUser_localStorage');
                     if (!rawData) return;
-
                     const existingPosts: DataProps[] = JSON.parse(rawData);
                     const updatedPosts = existingPosts.filter((post) => post.id !== currentPost.id);
-
                     localStorage.setItem('NotUser_localStorage', JSON.stringify(updatedPosts));
                     setPosts(updatedPosts);
-
                     navigate("/");
-
                     setOpenDropdownId(null);
-
                   }} style={{ color: 'orange' }}>삭제</a></li>
                 </ul>
               )}
@@ -138,7 +127,9 @@ function Detail() {
               <p>{currentPost.content || '작성된 감상평이 없습니다.'}</p>
             </div>
           </div>
+
         </div>
+
       </div>
     </div>
   );
