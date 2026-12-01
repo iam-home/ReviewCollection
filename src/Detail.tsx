@@ -1,17 +1,39 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react'
 import { type DataProps } from './App.tsx';
 
 function Detail() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
+  const [posts, setPosts] = useState<DataProps[]>(() => {
+    const rawData = localStorage.getItem('NotUser_localStorage');
+    return rawData ? JSON.parse(rawData) : [];
+  });
+
+
+  useEffect(() => {
+    const handleOutsideClick = () => {
+      setOpenDropdownId(null);
+    };
+
+    if (openDropdownId !== null) {
+      window.addEventListener('click', handleOutsideClick);
+    }
+
+    return () => {
+      window.removeEventListener('click', handleOutsideClick);
+    };
+  }, [openDropdownId]);
+
 
   const subjectLabels: Record<string, string> = {
     movie: '영화 관람일',
     book: '완독일',
   };
 
-  const rawData = localStorage.getItem('NotUser_localStorage');
-  const posts: DataProps[] = rawData ? JSON.parse(rawData) : [];
+  // const rawData = localStorage.getItem('NotUser_localStorage');
+  // const posts: DataProps[] = rawData ? JSON.parse(rawData) : [];
   const currentPost = posts.find((item) => item.id === id);
 
   if (!currentPost) {
@@ -24,6 +46,8 @@ function Detail() {
       </div>
     );
   }
+
+  const isMenuOpen = openDropdownId === currentPost.id;
 
   return (
     <div className="no-cursor detail-page">
@@ -43,6 +67,44 @@ function Detail() {
         </div>
 
         <div className="detail-content-wrapper">
+
+          <span className="menu-btn on-detail" onClick={(e) => { e.stopPropagation(); }}>
+
+            <div className="dropdown-container">
+              <p id='filter-text' className="dropdown-btn" onClick={() => { setOpenDropdownId(isMenuOpen ? null : currentPost.id) }}>⋮</p>
+              {isMenuOpen && (
+                <ul className="dropdown-menu">
+                  <li><a onClick={() => {
+                    navigate(`/write/${currentPost.id}`)
+                    setOpenDropdownId(null);
+
+
+                  }}>수정</a></li>
+
+
+
+                  <li><a onClick={() => {
+                    if (!confirm(`${currentPost.title} 기록을 정말 삭제하시겠습니까?`)) return;
+
+                    const rawData = localStorage.getItem('NotUser_localStorage');
+                    if (!rawData) return;
+
+                    const existingPosts: DataProps[] = JSON.parse(rawData);
+                    const updatedPosts = existingPosts.filter((post) => post.id !== currentPost.id);
+
+                    localStorage.setItem('NotUser_localStorage', JSON.stringify(updatedPosts));
+                    setPosts(updatedPosts);
+
+                    navigate("/");
+
+                    setOpenDropdownId(null);
+
+                  }} style={{ color: 'orange' }}>삭제</a></li>
+                </ul>
+              )}
+            </div>
+          </span>
+
           <div className="detail-header-info">
             <span className={`detail-subject-badge ${currentPost.subject === 'book' ? 'is-green' : ''}`}>
               {currentPost.subject === 'movie' ? 'MOVIE' : 'BOOK'}

@@ -267,6 +267,13 @@ a,
   color: var(--accent-peach);
 }
 
+.menu-btn:on-detail {
+  /**
+   *  add here menu-btn on detail
+   *  for layout
+   *  /
+}
+
 .media-title {
   display: -webkit-box;
   margin: 0 36px 6px 0;
