@@ -7,7 +7,7 @@ import { type DataProps } from './App.tsx';
 function MainPage() {
   const navigate = useNavigate();
   // const [isSearch, setIsSearch] = useState(false);
-  // const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [session, setSession] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   // const [subject, SetSubject] = useState('');
@@ -61,19 +61,19 @@ function MainPage() {
 
       {/* {isSearch && <Search />} */}
 
-      <div className='ctrl'>
-        {/* <div className="dropdown-container"> */}
-        {/*   <p id='filter-text' className="dropdown-btn" onClick={() => { setIsOpen(!isOpen) }}>필터</p> */}
-        {/* 다른 곳 눌렀을 때 메뉴 안 없어짐. 없어지게 하셈. lostnfound 위치 선택하는 거기에 이거 있지않냐 */}
-        {/* {isOpen && ( */}
-        {/*   <ul className="dropdown-menu"> */}
-        {/*     <li><a onClick={() => { console.log("영화만 모아서 보여주기"); setIsOpen(false); }}>영화</a></li> */}
-        {/*     <li><a onClick={() => { console.log("책만 모아서 보여주기"); setIsOpen(false); }}>책</a></li> */}
-        {/* <li><a onClick={()=>{ console.log("음악만 모아서 보여주기"); setIsOpen(false); }}>음악</a></li> */}
-        {/*     </ul> */}
-        {/*   )} */}
-        {/* </div> */}
+      <div className="dropdown-container">
+        <p id='filter-text' className="dropdown-btn" onClick={() => { setIsOpen(!isOpen) }}>필터</p>
+        다른 곳 눌렀을 때 메뉴 안 없어짐. 없어지게 하셈. lostnfound 위치 선택하는 거기에 이거 있지않냐
+        {isOpen && (
+          <ul className="dropdown-menu">
+            <li><a onClick={() => { console.log("영화만 모아서 보여주기"); setIsOpen(false); }}>영화</a></li>
+            <li><a onClick={() => { console.log("책만 모아서 보여주기"); setIsOpen(false); }}>책</a></li>
+            <li><a onClick={() => { console.log("음악만 모아서 보여주기"); setIsOpen(false); }}>음악</a></li>
+          </ul>
+        )}
+      </div>
 
+      <div className='ctrl'>
         <button className="write-btn" onClick={() => { navigate('/write') }}>글쓰기</button>
       </div>
 
