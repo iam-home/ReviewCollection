@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react'
 import { checkLogin } from './supabaseClient.ts';
-// import { client } from './supabaseClient.ts';
+import { client } from './supabaseClient.ts';
 import { type DataProps } from './App.tsx';
 
 function MainPage() {
@@ -26,7 +26,7 @@ function MainPage() {
     return <div>로그인 정보 확인 중...</div>;
   }
 
-  // const loginText = session?.user ? "마이페이지? 로그아웃? 다크모드? 설정?" : "로그인하셈";
+  const loginText = session?.user ? "마이페이지? 로그아웃? 다크모드? 설정?" : "로그인하셈";
 
   // 로그아웃은 로그인 만들고 나서 다시 켜면됨
   // const Logout = async () => {
@@ -49,10 +49,10 @@ function MainPage() {
             {/* 닫는 거는 삭제 버튼 하나 만드셈 */}
 
             {/* <li><a onClick={() => setIsSearch(!isSearch)}>{isSearch ? "검색" : "검색"}</a></li> */}
-            {/* {session?.user */}
-            {/*   ? <li><a onClick={() => { session?.user && console.log("유저 있으면 dropdown 메뉴 만들어서 로그아웃, 유저페이지 뭐 그런 거 띄우게 하셈"); }}>{session.user.email}의 라이브러리</a></li> */}
-            {/*   : <li><a onClick={() => { !session?.user && navigate('/login'); }}> (여기는 형광펜이나 포스트잇 같은 거로 가려둔 거처럼)의 라이브러리</a></li> */}
-            {/* } */}
+            {session?.user
+              ? <li><a onClick={() => { session?.user && console.log("유저 있으면 dropdown 메뉴 만들어서 로그아웃, 유저페이지 뭐 그런 거 띄우게 하셈"); }}>{session.user.email}의 라이브러리</a></li>
+              : <li><a onClick={() => { !session?.user && navigate('/login'); }}> (여기는 형광펜이나 포스트잇 같은 거로 가려둔 거처럼)의 라이브러리</a></li>
+            }
             {/* @gmail.com 까지 나오는 거 너무 길어. 아이디를 정하게 하든가, 아니면 닉네임만 뜨게 하든가 */}
 
           </ul>
